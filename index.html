@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Smart Workshop Dashboard</title>
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- GOOGLE FONT -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+
+    <div
+        id="loginScreen"
+        class="login-screen"
+    >
+
+        <div class="login-box">
+
+            <h1>SMART WORKSHOP</h1>
+
+            <p>
+                Safety Monitoring Login
+            </p>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Username"
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+            >
+
+            <button id="loginButton">
+                LOGIN
+            </button>
+
+            <div
+                id="loginError"
+                class="login-error"
+            >
+                Invalid username or password
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EMERGENCY BANNER -->
+
+<div
+    id="emergencyBanner"
+    class="emergency-banner hidden"
+>
+    ⚠ CRITICAL EMERGENCY MODE ACTIVE
+</div>
+
+    <!-- NOTIFICATIONS -->
+
+    <div
+        id="notificationContainer"
+        class="notification-container"
+    ></div>
+
+    <!-- ALERT POPUP -->
+
+    <div
+        id="alertPopup"
+        class="alert-popup hidden"
+    >
+        ⚠ EMERGENCY ALERT ACTIVE
+    </div>
+
+    <!-- CHART MODAL -->
+
+    <div
+        id="chartModal"
+        class="chart-modal hidden"
+    >
+
+        <div class="modal-content">
+
+            <button
+                id="closeModal"
+                class="close-modal"
+            >
+                ✕
+            </button>
+
+            <canvas id="expandedChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <div
+        id="dashboardContainer"
+        class="hidden"
+    >
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo-section">
+
+                <h1>SMART WORKSHOP</h1>
+
+                <p>
+                    Safety Monitoring System
+                </p>
+
+            </div>
+
+            <!-- MENU -->
+
+            <nav class="menu">
+
+                <button
+                    class="menu-item active"
+                    data-page="dashboardPage"
+                >
+                    Dashboard
+                </button>
+
+                <button
+                    class="menu-item"
+                    data-page="alertsPage"
+                >
+                    Alerts
+                </button>
+
+                <button
+                    class="menu-item"
+                    data-page="sensorsPage"
+                >
+                    Sensors
+                </button>
+
+                <button
+                    class="menu-item"
+                    data-page="machinesPage"
+                >
+                    Machines
+                </button>
+
+                <button
+                    class="menu-item"
+                    data-page="emergencyPage"
+                >
+                    Emergency
+                </button>
+
+                <button
+                    class="menu-item"
+                    data-page="settingsPage"
+                >
+                    Settings
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- DASHBOARD PAGE -->
+
+            <div
+                id="dashboardPage"
+                class="page active-page"
+            >
+
+                <!-- TOPBAR -->
+
+                <header class="topbar">
+
+                    <div>
+
+                        <h2>
+                            Workshop Control Dashboard
+                        </h2>
+
+                        <p>
+                            Real-time monitoring and emergency management
+                        </p>
+
+                    </div>
+
+                    <div class="topbar-right">
+
+                        <div
+                            id="uptime"
+                            class="clock"
+                        >
+                            UPTIME: 00:00:00
+                        </div>
+
+                        <div
+                            id="clock"
+                            class="clock"
+                        >
+                            00:00:00
+                        </div>
+
+                        <div class="system-status">
+                            SYSTEM ONLINE
+                        </div>
+
+                        <button
+                            id="logoutButton"
+                            class="logout-btn"
+                        >
+                            LOGOUT
+                        </button>
+
+                    </div>
+
+                </header>
+
+                <!-- STATS -->
+
+                <section class="stats-grid">
+
+                    <div class="card">
+
+                        <h3>Temperature</h3>
+
+                        <div
+                            class="big-number"
+                            id="temperature"
+                        >
+                            24°C
+                        </div>
+
+                        <p>Workshop Average</p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <h3>Smoke Level</h3>
+
+                        <div
+                            class="big-number"
+                            id="smokeLevel"
+                        >
+                            NORMAL
+                        </div>
+
+                        <p>Air Quality Status</p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <h3>Machines Active</h3>
+
+                        <div
+                            class="big-number"
+                            id="machines"
+                        >
+                            6
+                        </div>
+
+                        <p>Currently Running</p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <h3>Beacon Lights</h3>
+
+                        <div
+                            class="big-number"
+                            id="beacons"
+                        >
+                            ACTIVE
+                        </div>
+
+                        <p>Emergency Warning System</p>
+
+                    </div>
+
+                </section>
+
+                <!-- CHARTS -->
+
+                <section class="charts-grid">
+
+                    <div class="panel">
+
+                        <h2>Temperature Activity</h2>
+
+                        <canvas
+                            id="temperatureChart"
+                            class="clickable-chart"
+                        ></canvas>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h2>Smoke Sensor Activity</h2>
+
+                        <canvas
+                            id="smokeChart"
+                            class="clickable-chart"
+                        ></canvas>
+
+                    </div>
+
+                </section>
+                
+                <!-- CONTROL SWITCHES -->
+
+<section class="panel">
+
+    <h2>Workshop Control Systems</h2>
+
+    <div class="switch-grid">
+
+        <!-- TEMPERATURE -->
+
+        <div class="switch-card">
+
+            <div>
+
+                <h3>Temperature Sensors</h3>
+
+                <p>
+                    Main workshop heat monitoring
+                </p>
+
+            </div>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="tempToggle"
+                    checked
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <!-- SMOKE -->
+
+        <div class="switch-card">
+
+            <div>
+
+                <h3>Smoke Detection</h3>
+
+                <p>
+                    Air quality and smoke analysis
+                </p>
+
+            </div>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="smokeToggle"
+                    checked
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <!-- ALARM -->
+
+        <div class="switch-card">
+
+            <div>
+
+                <h3>Emergency Alarm</h3>
+
+                <p>
+                    Workshop-wide warning system
+                </p>
+
+            </div>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="alarmToggle"
+                    checked
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <!-- BEACONS -->
+
+        <div class="switch-card">
+
+            <div>
+
+                <h3>Beacon Lights</h3>
+
+                <p>
+                    Emergency visual warning system
+                </p>
+
+            </div>
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="beaconToggle"
+                    checked
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+    </div>
+
+</section>
+
+                <!-- PANELS -->
+
+                <section class="panels">
+
+                    <!-- EMERGENCY -->
+
+                    <div class="panel">
+
+                        <h2>Emergency Controls</h2>
+
+                        <div class="button-group">
+
+                            <button
+                                id="alarmButton"
+                                class="danger-btn"
+                            >
+                                ACTIVATE ALARM
+                            </button>
+
+                            <button
+                                id="beaconButton"
+                                class="warning-btn"
+                            >
+                                TOGGLE BEACONS
+                            </button>
+
+                            <button
+                                id="resetButton"
+                                class="safe-btn"
+                            >
+                                RESET SYSTEM
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MACHINE STATUS -->
+
+                    <div class="panel">
+
+                        <h2>Machine Status</h2>
+
+                        <div class="machine-row">
+
+                            <span>Lathe Machine</span>
+
+                            <span class="online-indicator">
+                                ONLINE
+                            </span>
+
+                        </div>
+
+                        <div class="machine-row">
+
+                            <span>CNC Router</span>
+
+                            <span class="warning-indicator">
+                                WARNING
+                            </span>
+
+                        </div>
+
+                        <div class="machine-row">
+
+                            <span>Bench Grinder</span>
+
+                            <span class="offline-indicator">
+                                OFFLINE
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- LOGS -->
+
+                <section class="panel">
+
+                    <h2>System Logs</h2>
+
+                    <div
+                        class="logs"
+                        id="logs"
+                    >
+
+                        <div class="log">
+                            [08:14] System boot successful.
+                        </div>
+
+                        <div class="log">
+                            [08:16] Temperature sensor connected.
+                        </div>
+
+                        <div class="log">
+                            [08:20] Emergency beacon test complete.
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- ALERTS PAGE -->
+
+            <div
+                id="alertsPage"
+                class="page"
+            >
+
+                <div class="panel">
+
+                    <h2>Alerts</h2>
+
+                    <div class="logs">
+
+                        <div class="log">
+                            ⚠ Smoke detected in Zone 2
+                        </div>
+
+                        <div class="log">
+                            ⚠ High temperature warning
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SENSORS PAGE -->
+
+            <div
+                id="sensorsPage"
+                class="page"
+            >
+
+                <div class="panel">
+
+                    <h2>Sensor Overview</h2>
+
+                    <div class="machine-row">
+
+                        <span>Temperature Sensor</span>
+
+                        <span class="online-indicator">
+                            CONNECTED
+                        </span>
+
+                    </div>
+
+                    <div class="machine-row">
+
+                        <span>Smoke Sensor</span>
+
+                        <span class="online-indicator">
+                            CONNECTED
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MACHINES PAGE -->
+
+            <div
+                id="machinesPage"
+                class="page"
+            >
+
+                <div class="panel">
+
+                    <h2>Machine Monitoring</h2>
+
+                    <div class="machine-row">
+
+                        <span>Lathe Machine</span>
+
+                        <span class="online-indicator">
+                            ONLINE
+                        </span>
+
+                    </div>
+
+                    <div class="machine-row">
+
+                        <span>Bench Grinder</span>
+
+                        <span class="offline-indicator">
+                            OFFLINE
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- EMERGENCY PAGE -->
+
+            <div
+                id="emergencyPage"
+                class="page"
+            >
+
+                <div class="panel">
+
+                    <h2>Emergency Systems</h2>
+
+                    <div class="logs">
+
+                        <div class="log">
+                            Emergency Beacon Status: ACTIVE
+                        </div>
+
+                        <div class="log">
+                            Buzzer System: READY
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SETTINGS PAGE -->
+
+            <div
+                id="settingsPage"
+                class="page"
+            >
+
+                <div class="panel">
+
+                    <h2>System Settings</h2>
+
+                    <div class="machine-row">
+
+                        <span>Auto Alarm</span>
+
+                        <span class="online-indicator">
+                            ENABLED
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- CHART JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JS FILES -->
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="charts.js"></script>
+
+</body>
+</html>a
